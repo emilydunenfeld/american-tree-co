@@ -1,0 +1,19 @@
+{% assign analytics_id = site.data.business.analytics_id | default: "" | strip %}
+{% unless analytics_id == "" or site.url contains "localhost" or site.url contains "127.0.0.1" %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ analytics_id | url_encode }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', {{ analytics_id | jsonify }});
+
+    // Leads: taps on the phone number, and contact form submissions.
+    // Only the event is sent, never what someone typed in the form.
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('a[href^="tel:"]')) gtag('event', 'phone_click');
+    });
+    document.addEventListener('submit', function (e) {
+      if (e.target.matches('.contact-form')) gtag('event', 'generate_lead');
+    });
+  </script>
+{% endunless %}

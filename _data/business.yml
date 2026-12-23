@@ -1,0 +1,28 @@
+# Business details used across the whole site. Change them here once.
+name: American Tree Service
+phone: "(301) 229-8367"
+phone_link: "+13012298367"
+area_short: the DMV
+area_long: DC, Maryland and Virginia
+based_in: Potomac, Maryland
+town: Potomac
+state: MD
+
+# One plain sentence that search engines and AI tools can quote.
+summary: American Tree Service is a licensed and insured tree company based in Potomac, Maryland. Since 2017, it has offered fine pruning, tree trimming, tree removal and stump grinding across the DMV (Washington DC, Maryland and Virginia), with free estimates.
+
+since: "2017"
+
+# Maryland DNR Forest Service license. Expires December 31 each year, so check it was renewed.
+license_number: "002962"
+
+# Optional: list specific zip codes to show them on the FAQs page, such as ["20854"].
+zip_codes: []
+
+# Contact form: paste the form address from a form service such as Formspree
+# (looks like https://formspree.io/f/abcdwxyz). The form stays off until this is filled in.
+form_endpoint: "https://formspree.io/f/mqpbgbzl"
+
+# Google Analytics: paste the Measurement ID (looks like G-XXXXXXXXXX).
+# Tracking stays off until this is filled in, and is always off in the local preview.
+analytics_id: ""

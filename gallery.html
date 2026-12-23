@@ -1,0 +1,14 @@
+---
+layout: page
+title: Gallery
+seo_title: Tree removal and trimming photos from the DMV
+hide_until_filled: true
+intro: Jobs from around the DMV.
+permalink: /gallery/
+description: Recent tree removal, trimming, pruning and stump grinding jobs by American Tree Service in the DMV.
+---
+<div class="work-grid">
+  {% for job in site.data.gallery %}
+  {% include job.html job=job %}
+  {% endfor %}
+</div>

@@ -1,0 +1,58 @@
+---
+layout: page
+title: Contact us
+seo_title: Contact a tree service in Potomac, MD
+intro: Call, or send a message about the work you need.
+permalink: /contact/
+description: Contact American Tree Service in Potomac, Maryland about tree removal, trimming, pruning or stump grinding in the DMV.
+hide_call_band: true
+---
+{% assign biz = site.data.business %}
+<div class="contact">
+  <form class="contact-form" {% if biz.form_endpoint != "" %}action="{{ biz.form_endpoint }}" method="post"{% endif %}>
+    {% if biz.form_endpoint == "" %}
+    <p><mark>This form isn't connected yet, so it can't send messages.</mark></p>
+    {% endif %}
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" name="name" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+    </div>
+    <div class="field">
+      <label for="email">Email (optional)</label>
+      <input id="email" name="email" type="email" autocomplete="email">
+    </div>
+    <div class="field">
+      <label for="zip">Zip code</label>
+      <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" required>
+    </div>
+    <div class="field field-wide">
+      <label for="service">What do you need?</label>
+      <select id="service" name="service">
+        {% for service in site.data.services %}
+        <option>{{ service.name }}</option>
+        {% endfor %}
+        <option>Something else, or not sure</option>
+      </select>
+    </div>
+    <div class="field field-wide">
+      <label for="message">Tell us about the job</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+    </div>
+    <div class="trap" aria-hidden="true">
+      <label for="gotcha">Leave this empty</label>
+      <input id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+    </div>
+    <button class="button" type="submit"{% if biz.form_endpoint == "" %} disabled{% endif %}>Send message</button>
+  </form>
+
+  <aside>
+    <h2>Give us a call</h2>
+    <p><a class="button" href="tel:{{ biz.phone_link }}">Call {{ biz.phone }}</a></p>
+    <p>Based in {{ biz.based_in }}<br>Serving {{ biz.area_long }}</p>
+    {% include photo.html label="Photo of the truck or crew" %}
+  </aside>
+</div>

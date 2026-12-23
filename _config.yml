@@ -1,0 +1,19 @@
+# Site settings. Restart the preview after editing this file.
+# Business details (phone, location and so on) are in _data/business.yml.
+title: American Tree Service
+
+# The site's web address, needed by search engines.
+url: https://americantreedmv.com
+
+plugins:
+  - jekyll-sitemap
+
+# Use our own design, not the default GitHub Pages theme.
+theme: null
+
+exclude:
+  - README.md
+  - logo
+  - Gemfile
+  - Gemfile.lock
+  - vendor

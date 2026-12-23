@@ -1,0 +1,20 @@
+---
+layout: page
+title: Reviews
+seo_title: Customer reviews
+hide_until_filled: true
+intro: What our customers say.
+permalink: /reviews/
+description: What customers say about American Tree Service
+---
+<div class="reviews">
+  {% for review in site.data.reviews %}
+  <figure class="card">
+    {% include photo.html image=review.image alt=review.alt label="Photo of the job" %}
+    <div class="card-text">
+      <blockquote>{% include value.html text=review.quote %}</blockquote>
+      <figcaption>{% include value.html text=review.name %}<br>{% include value.html text=review.location %}</figcaption>
+    </div>
+  </figure>
+  {% endfor %}
+</div>

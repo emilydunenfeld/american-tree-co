@@ -1,0 +1,22 @@
+# Jobs shown on the Gallery page. PLACEHOLDERS: replace before the site goes live.
+# To add a photo, put it in assets/images/ and add two lines to the job:
+#   image: my-photo.jpg
+#   alt: Short description of what the photo shows
+- title: "[Project 1, e.g. type of job]"
+  location: "[town]"
+- title: "[Project 2, e.g. type of job]"
+  location: "[town]"
+- title: "[Project 3, e.g. type of job]"
+  location: "[town]"
+- title: "[Project 4, e.g. type of job]"
+  location: "[town]"
+- title: "[Project 5, e.g. type of job]"
+  location: "[town]"
+- title: "[Project 6, e.g. type of job]"
+  location: "[town]"
+- title: "[Project 7, e.g. type of job]"
+  location: "[town]"
+- title: "[Project 8, e.g. type of job]"
+  location: "[town]"
+- title: "[Project 9, e.g. type of job]"
+  location: "[town]"

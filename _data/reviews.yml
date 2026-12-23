@@ -1,0 +1,22 @@
+# PLACEHOLDERS. Replace with real customer reviews before the site goes live.
+# To add a photo of the job, put it in assets/images/ and add two lines to the review:
+#   image: my-photo.jpg
+#   alt: Short description of what the photo shows
+- quote: "[Placeholder review 1: a real customer's words go here]"
+  name: "[customer name]"
+  location: "[town]"
+- quote: "[Placeholder review 2: a real customer's words go here]"
+  name: "[customer name]"
+  location: "[town]"
+- quote: "[Placeholder review 3: a real customer's words go here]"
+  name: "[customer name]"
+  location: "[town]"
+- quote: "[Placeholder review 4: a real customer's words go here]"
+  name: "[customer name]"
+  location: "[town]"
+- quote: "[Placeholder review 5: a real customer's words go here]"
+  name: "[customer name]"
+  location: "[town]"
+- quote: "[Placeholder review 6: a real customer's words go here]"
+  name: "[customer name]"
+  location: "[town]"

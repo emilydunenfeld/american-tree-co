@@ -1,0 +1,11 @@
+# Menu links, in order.
+- title: About us
+  url: /about/
+- title: Gallery
+  url: /gallery/
+- title: FAQs
+  url: /faqs/
+- title: Reviews
+  url: /reviews/
+- title: Contact
+  url: /contact/

@@ -1,0 +1,77 @@
+{% assign biz = site.data.business %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.title %}{% capture title %}{{ page.seo_title | default: page.title }} | {{ biz.name }}{% endcapture %}{% else %}{% capture title %}Tree service in Potomac, MD and the DMV | {{ biz.name }}{% endcapture %}{% endif %}
+  {% capture fallback %}Tree removal, trimming, pruning and stump grinding in Potomac, MD and across the DMV. Licensed, insured, free estimates.{% endcapture %}
+  {% assign description = page.description | default: fallback %}
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  {% if page.noindex %}
+  <meta name="robots" content="noindex">
+  {% elsif page.hide_until_filled and content contains "<mark>" %}
+  <!-- Hidden from search engines while this page still has placeholders -->
+  <meta name="robots" content="noindex">
+  {% endif %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:site_name" content="{{ biz.name }}">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/images/log-grapple-wide.jpg' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#173d29">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/tab-icon-32.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/images/tab-icon-192.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/bitter-700.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% include schema.html %}
+  {% include analytics.html %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/logo-oak.png' | relative_url }}" width="164" height="144" alt="">{{ biz.name }}</a>
+      <nav aria-label="Main">
+        {% for link in site.data.navigation %}
+        <a{% if link.url == "/contact/" %} class="nav-contact"{% endif %} href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {% endfor %}
+      </nav>
+      <a class="button button-small" href="{{ '/contact/' | relative_url }}">Contact us</a>
+    </div>
+  </header>
+
+  <main id="main">
+    {{ content }}
+  </main>
+
+  {% unless page.hide_call_band %}
+  <section class="call-band">
+    <div class="wrap">
+      <div>
+        <h2>Have a tree that needs work?</h2>
+        <p>Tell us what you need done. Estimates are free.</p>
+      </div>
+      <a class="button" href="{{ '/contact/' | relative_url }}">Contact us</a>
+    </div>
+  </section>
+  {% endunless %}
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <img class="footer-logo" src="{{ '/assets/images/logo-white.png' | relative_url }}" width="626" height="509" alt="{{ biz.name }}" loading="lazy">
+      <p>{{ biz.based_in }}<br>Serving {{ biz.area_long }}<br>Maryland Licensed Tree Expert #{{ biz.license_number }}</p>
+      <nav aria-label="Footer">
+        {% for link in site.data.navigation %}
+        <a href="{{ link.url | relative_url }}">{{ link.title }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

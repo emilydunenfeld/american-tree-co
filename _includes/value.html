@@ -1,0 +1,1 @@
+{% if include.text contains "[" %}<mark>{{ include.text | remove: "[" | remove: "]" }}</mark>{% else %}{{ include.text }}{% endif %}

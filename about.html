@@ -1,0 +1,29 @@
+---
+layout: page
+title: About us
+seo_title: About our Potomac, MD tree company
+permalink: /about/
+description: American Tree Service is a licensed and insured tree company based in Potomac, Maryland, serving the DMV.
+---
+{% assign biz = site.data.business %}
+<div class="about">
+  <div>
+    <p class="lead">{{ biz.name }} has been operating since {% include value.html text=biz.since %}.</p>
+    <p>We're based in {{ biz.based_in }}, and work across {{ biz.area_long }}. We handle fine pruning, tree trimming, tree removal and stump grinding.</p>
+    <p>We're licensed and insured, and our estimates are free. If you have a question before you call, our <a href="{{ '/faqs/' | relative_url }}">FAQs</a> may have the answer.</p>
+  </div>
+  <figure>
+    <img src="{{ '/assets/images/owner.jpg' | relative_url }}" width="900" height="1020" alt="The owner of American Tree Service smiling outdoors, with trees and a river behind him">
+    <figcaption>The owner of {{ biz.name }}</figcaption>
+  </figure>
+</div>
+
+<div class="on-the-job">
+  <h2>On the job</h2>
+  <div class="work-grid">
+    <!-- To use a real photo: {% raw %}{% include photo.html image="my-photo.jpg" alt="What it shows" %}{% endraw %} -->
+    {% include photo.html label="Photo of the crew" %}
+    {% include photo.html label="Photo of the equipment" %}
+    {% include photo.html label="Photo of a job in progress" %}
+  </div>
+</div>

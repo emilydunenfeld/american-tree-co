@@ -1,0 +1,55 @@
+---
+layout: page
+title: FAQs
+seo_title: Tree service FAQs for Potomac, MD and the DMV
+intro: Quick answers about our services, coverage and equipment.
+permalink: /faqs/
+description: Answers about tree removal, stump grinding, trimming, pruning, free estimates, service area and licensing from American Tree Service in Potomac, Maryland.
+equipment:
+  - Dump truck
+  - Bucket truck
+  - Skid loader
+  - Mini skid loader
+  - Stump grinder
+  - Dump trailer
+  - And more
+---
+{% assign biz = site.data.business %}
+<div class="faqs">
+  <section>
+    <h2>What services do you offer?</h2>
+    <ul>
+      {% for service in site.data.services %}
+      <li>{{ service.name }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>What zip codes do you serve?</h2>
+    <div>
+      <p>We serve the DMV area: Washington DC, Maryland and Virginia. We're based in {{ biz.based_in }}.</p>
+      {% if biz.zip_codes.size > 0 %}<p>That includes {{ biz.zip_codes | join: ", " }}.</p>{% endif %}
+      <p>Not sure if we cover your zip code? <a href="{{ '/contact/' | relative_url }}">Contact us</a> and ask.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Are you licensed and insured?</h2>
+    <p>Yes. We're insured, and we're licensed by the Maryland Department of Natural Resources (Licensed Tree Expert #{{ biz.license_number }}).</p>
+  </section>
+
+  <section>
+    <h2>Do you offer free estimates?</h2>
+    <p>Yes, estimates are free. <a href="{{ '/contact/' | relative_url }}">Contact us</a> to ask for one.</p>
+  </section>
+
+  <section>
+    <h2>What equipment do you have?</h2>
+    <ul>
+      {% for item in page.equipment %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>

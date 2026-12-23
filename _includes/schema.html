@@ -1,0 +1,26 @@
+{% assign biz = site.data.business %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": {{ '/#business' | absolute_url | jsonify }},
+  "name": {{ biz.name | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "telephone": {{ biz.phone_link | jsonify }},
+  "description": {{ biz.summary | jsonify }},
+  "logo": {{ '/assets/images/apple-touch-icon.png' | absolute_url | jsonify }},
+  "image": {{ '/assets/images/log-grapple-wide.jpg' | absolute_url | jsonify }},
+  "address": { "@type": "PostalAddress", "addressLocality": {{ biz.town | jsonify }}, "addressRegion": {{ biz.state | jsonify }}, "addressCountry": "US" },
+  "hasCredential": { "@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": "Maryland Licensed Tree Expert", "identifier": {{ biz.license_number | jsonify }} },
+  "areaServed": [
+    { "@type": "City", "name": "Washington, DC" },
+    { "@type": "State", "name": "Maryland" },
+    { "@type": "State", "name": "Virginia" }{% for zip in biz.zip_codes %}{% unless zip contains "[" %},
+    { "@type": "PostalAddress", "postalCode": {{ zip | jsonify }}, "addressCountry": "US" }{% endunless %}{% endfor %}
+  ],
+  {% unless biz.since contains "[" %}"foundingDate": {{ biz.since | jsonify }},{% endunless %}
+  "makesOffer": [{% for service in site.data.services %}
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": {{ service.name | jsonify }}, "description": {{ service.description | jsonify }} } }{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}
+</script>
