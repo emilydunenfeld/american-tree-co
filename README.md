@@ -24,6 +24,7 @@ Open http://localhost:4000.
 - `_data/services.yml`: services, shown on the homepage and FAQs
 - `_data/reviews.yml`: customer reviews
 - `contact.html`: contact page and form
+- `assets/js/contact-form.js`: sends the form and shows the thank-you message (its wording is in `contact.html`)
 - `_data/gallery.yml`: jobs and photos on the Gallery page
 - `_layouts/default.html`: header, call section and footer shared by every page
 - `assets/css/style.css`: colors and styling
@@ -35,11 +36,8 @@ Open http://localhost:4000.
 
 Anything still in [brackets] in these files shows up highlighted on the site.
 
-- [x] Set `url` in `_config.yml` to the real domain
 - [ ] Put the site online at americantreedmv.com, then submit `/sitemap.xml` in Google Search Console
 - [ ] Replace the placeholder reviews in `_data/reviews.yml` with real ones
 - [ ] Replace the placeholder jobs in `_data/gallery.yml` with real photos
-- [x] Connect the contact form with `form_endpoint` in `_data/business.yml`, then send a test message
 - [ ] Paste the Google Analytics Measurement ID into `analytics_id` in `_data/business.yml`
 - [ ] Add photos where the site says "Photo"
-- [ ] Confirm the Maryland tree expert license is renewed (it expires December 31, 2026)

@@ -47,7 +47,12 @@ hide_call_band: true
       <input id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
     </div>
     <button class="button" type="submit"{% if biz.form_endpoint == "" %} disabled{% endif %}>Send message</button>
+    <p class="form-error" role="alert" data-message="Sorry, your message didn't send. Please try again, or call us at {{ biz.phone }}."></p>
   </form>
+  <div class="form-thanks" tabindex="-1" hidden>
+    <h2>Thanks! We got your message.</h2>
+    <p>We'll be in touch soon. If you'd rather talk now, call <a href="tel:{{ biz.phone_link }}">{{ biz.phone }}</a>.</p>
+  </div>
 
   <aside>
     <h2>Give us a call</h2>
@@ -56,3 +61,6 @@ hide_call_band: true
     {% include photo.html label="Photo of the truck or crew" %}
   </aside>
 </div>
+{% if biz.form_endpoint != "" %}
+<script src="{{ '/assets/js/contact-form.js' | relative_url }}" defer></script>
+{% endif %}
