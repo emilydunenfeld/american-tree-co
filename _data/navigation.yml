@@ -1,4 +1,4 @@
-# Menu links, in order.
+# Menu links, in order. Hidden pages (published: false) are left out automatically.
 - title: About us
   url: /about/
 - title: Gallery

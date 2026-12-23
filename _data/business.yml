@@ -26,3 +26,7 @@ form_endpoint: "https://formspree.io/f/mqpbgbzl"
 # Google Analytics: paste the Measurement ID (looks like G-XXXXXXXXXX).
 # Tracking stays off until this is filled in, and is always off in the local preview.
 analytics_id: ""
+
+# Gray "Photo of..." boxes where a photo is still needed. Set to true to see where they go.
+# Real photos always show.
+show_photo_placeholders: false

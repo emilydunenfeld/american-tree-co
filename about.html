@@ -18,12 +18,17 @@ description: American Tree Service is a licensed and insured tree company based 
   </figure>
 </div>
 
-<div class="on-the-job">
-  <h2>On the job</h2>
-  <div class="work-grid">
+{% capture photos %}
     <!-- To use a real photo: {% raw %}{% include photo.html image="my-photo.jpg" alt="What it shows" %}{% endraw %} -->
     {% include photo.html label="Photo of the crew" %}
     {% include photo.html label="Photo of the equipment" %}
     {% include photo.html label="Photo of a job in progress" %}
+{% endcapture %}
+{% if photos contains "<img" or photos contains "photo-placeholder" %}
+<div class="on-the-job">
+  <h2>On the job</h2>
+  <div class="work-grid">
+    {{ photos }}
   </div>
 </div>
+{% endif %}

@@ -234,6 +234,9 @@ button.button:disabled { background: #dfe4de; color: var(--muted); cursor: not-a
   .services { padding: 5.5rem 0; }
   .services .wrap { grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: center; }
   .services img { max-height: 36rem; object-fit: cover; }
+  /* No photo beside the list: use the full width */
+  .services .wrap > :only-child { grid-column: 1 / -1; }
+  .services .wrap > :only-child ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5rem; }
 
   .local { padding: 5rem 0; }
   .local .wrap { grid-template-columns: 20rem 1fr; gap: 4rem; align-items: center; }

@@ -37,7 +37,7 @@ Open http://localhost:4000.
 Anything still in [brackets] in these files shows up highlighted on the site.
 
 - [ ] Put the site online at americantreedmv.com, then submit `/sitemap.xml` in Google Search Console
-- [ ] Replace the placeholder reviews in `_data/reviews.yml` with real ones
-- [ ] Replace the placeholder jobs in `_data/gallery.yml` with real photos
+- [ ] Replace the placeholder reviews in `_data/reviews.yml` with real ones, then delete `published: false` in `reviews.html`
+- [ ] Replace the placeholder jobs in `_data/gallery.yml` with real photos, then delete `published: false` in `gallery.html`
 - [ ] Paste the Google Analytics Measurement ID into `analytics_id` in `_data/business.yml`
-- [ ] Add photos where the site says "Photo"
+- [ ] Add photos: set `show_photo_placeholders: true` in `_data/business.yml` to see where they go

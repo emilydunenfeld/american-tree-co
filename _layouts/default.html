@@ -39,6 +39,7 @@
       <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/logo-oak.png' | relative_url }}" width="164" height="144" alt="">{{ biz.name }}</a>
       <nav aria-label="Main">
         {% for link in site.data.navigation %}
+        {% assign target = site.pages | where: "url", link.url | first %}{% unless target %}{% continue %}{% endunless %}
         <a{% if link.url == "/contact/" %} class="nav-contact"{% endif %} href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
         {% endfor %}
       </nav>
@@ -68,6 +69,7 @@
       <p>{{ biz.based_in }}<br>Serving {{ biz.area_long }}<br>Maryland Licensed Tree Expert #{{ biz.license_number }}</p>
       <nav aria-label="Footer">
         {% for link in site.data.navigation %}
+        {% assign target = site.pages | where: "url", link.url | first %}{% unless target %}{% continue %}{% endunless %}
         <a href="{{ link.url | relative_url }}">{{ link.title }}</a>
         {% endfor %}
       </nav>
